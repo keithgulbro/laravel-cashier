@@ -4,7 +4,10 @@ All notable changes to this package are documented here. The format follows [Kee
 
 ## Unreleased
 
-- Supports laravel-rust 0.4: the requirement is now `>=0.3, <1`. Applications on laravel-rust 0.3 keep working.
+## 0.6.0 — 2026-12-17
+
+- Requires laravel-rust 0.4 (`laravel-rust = "0.4"`; array choices in validation rules, `load_where` on models, a lowercase `Ulid` type). The crate's own code needed no changes. Support laravel-rust 0.4, thanks @MElkmeshi, #3.
+- A billable model with a `Ulid` key now writes it in lowercase, as PHP's `HasUlids` does. If your billable model has a `Ulid` key and stored subscriptions with an earlier release, the `subscriptions` column that holds its key (`user_id`, or the column `FOREIGN_KEY` names) contains uppercase keys. On PostgreSQL and SQLite, lowercase that column in the same migration that lowercases the model's keys, as laravel-rust's upgrade guide describes, for example `UPDATE subscriptions SET tenant_id = lower(tenant_id)`. MySQL's default collations ignore case, so nothing changes there. Models with a `String`, `Uuid`, or integer key are not affected.
 
 ## 0.5.0 — 2026-12-09
 

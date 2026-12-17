@@ -117,7 +117,7 @@ tx.schema()
     .await
 ```
 
-A `Ulid` key is written in uppercase, so keys stored in lowercase, as PHP's `HasUlids` stores them, need a `String` key.
+A `Ulid` key is written in lowercase, as PHP's `HasUlids` stores it, so a `Ulid` or a `String` key reads the keys PHP Cashier stored.
 
 ## Configuration
 

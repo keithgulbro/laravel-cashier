@@ -56,7 +56,7 @@ fn create_app() -> Application {
 
 /// A tenant whose key is a lowercase ULID, as `HasUlids` stores them.
 async fn tenant(stripe_id: Option<&str>) -> laravel::Result<Tenant> {
-    let id = laravel::str::ulid().to_string().to_lowercase();
+    let id = laravel::str::ulid().to_string();
     let mut tenant = create!(Tenant { id, name: "Acme" }).await?;
     if let Some(stripe_id) = stripe_id {
         tenant.update().stripe_id(stripe_id.to_owned()).await?;
